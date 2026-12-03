@@ -7,6 +7,7 @@ import {
   siTelegram, siWhatsapp, siPandas, siNumpy, siLinux, siBnbchain, siTether, siOpentelemetry,
   siPrometheus, siSqlite, siPlotly, siSelenium, siGeopandas, siGooglechrome, siVite,
   siScikitlearn, siScipy, siDeepseek, siRedis, siCloudflare, siGooglegemini,
+  siElectron, siTypescript, siPytest, siVercel,
 } from 'simple-icons'
 
 const fromSi = (icon, extra = {}) => ({ title: icon.title, path: icon.path, color: `#${icon.hex}`, ...extra })
@@ -56,6 +57,10 @@ export const TECHS = {
   css: fromSi(siCss, { title: 'CSS', cat: 'frontend' }),
   bootstrap: fromSi(siBootstrap, { cat: 'frontend' }),
   vite: fromSi(siVite, { cat: 'frontend' }),
+  typescript: fromSi(siTypescript, { cat: 'frontend' }),
+  electron: fromSi(siElectron, { cat: 'frontend' }),
+  pytest: fromSi(siPytest, { cat: 'backend' }),
+  vercel: fromSi(siVercel, { cat: 'cloud' }),
   wompi: { title: 'Wompi', mono: 'W', color: '#1F3A93', cat: 'backend' },
   nowpayments: { title: 'NOWPayments', mono: 'NP', color: '#2C7BE5', cat: 'web3' },
 }

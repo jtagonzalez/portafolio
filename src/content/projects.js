@@ -132,7 +132,7 @@ export const PROJECTS = [
     year: 2026,
     featured: true,
     status: 'personal',
-    techs: ['python', 'sklearn', 'scipy', 'pandas', 'numpy', 'websocket', 'sqlite', 'matplotlib', 'docker', 'javascript', 'html'],
+    techs: ['python', 'fastapi', 'react', 'typescript', 'electron', 'sqlite', 'websocket', 'pytest', 'sse', 'sklearn', 'scipy', 'pandas', 'numpy', 'vite', 'cloudflare', 'vercel', 'matplotlib'],
     cover: '/media/bot-trading/cover.webp',
     media: [
       { type: 'image', src: '/media/bot-trading/panel-eth5m-real.webp', focus: 'center 85%' },

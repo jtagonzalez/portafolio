@@ -693,19 +693,21 @@
     },
     "bot-trading": {
       "name": "Sistema de trading algorítmico con ML",
-      "summary": "3 bots activos en paralelo con modelos de machine learning validados por walk-forward y pruebas estadísticas, 25 mil predicciones registradas en SQLite y un panel web propio para controlarlos y auditar cada operación.",
+      "summary": "3 bots activos en paralelo con modelos de machine learning validados por walk-forward y pruebas estadísticas, 25 mil predicciones registradas en SQLite y una app de escritorio propia (FastAPI + React + Electron), próximamente también móvil, para controlarlos y auditar cada operación.",
       "tags": [
         "Machine learning",
         "Validación estadística",
         "Dashboard web",
         "Proyecto personal"
       ],
-      "role": "Autor (ML, backend, análisis y panel web)",
+      "role": "Autor (ML, backend, app de escritorio y análisis)",
       "period": "Ene 2026 – hoy",
       "description": [
-        "Empezó como un bot sencillo y terminó siendo un laboratorio completo de trading algorítmico sobre la API de un broker (forex y cripto). Corren 3 bots en paralelo, cada uno con su supervisor y un watchdog que relanza la conexión si la API se cuelga.",
+        "Empezó como un bot sencillo y terminó siendo un laboratorio completo de trading algorítmico sobre la API de un broker (forex y cripto). Hoy corren varios bots en paralelo (cripto y forex) dentro de una app de escritorio propia: un motor en Python los arranca, los vigila y los reinicia solo.",
         "El núcleo es un modelo de gradient boosting (scikit-learn) entrenado con 16 indicadores técnicos y validado con walk-forward: se entrena con el pasado y se evalúa solo con datos que nunca vio. Un edge solo se acepta si su tasa de acierto supera el punto de equilibrio, 1 / (1 + payout), con un test de permutación significativo.",
-        "Todo queda en SQLite: cada arranque, cada predicción (operada o descartada) y cada operación con su latencia y payout real. Para visualizar y analizar los resultados construí un panel web de estadística desde cero (servidor HTTP en Python de unas 5.200 líneas, JavaScript y gráficas SVG hechas a mano): por cada bot muestra el acierto frente al punto de equilibrio, la curva de P&L, la caída máxima y las rachas, filtra por periodo, exporta a CSV, arranca y detiene bots, y genera la gráfica de cada operación con lo que el bot vio al decidir. Los resultados se miden contra el punto de equilibrio y no contra el P&L a secas. Cada estrategia pasa por tres etapas: backtest sobre velas históricas (enero a noviembre de 2026), cuenta de práctica y, solo si el resultado se sostiene, cuenta real. Hoy solo ETH 5m (estocástico) opera en cuenta real, y replica lo que mostró su backtest. ETH 5m RSI y BTC 5m siguen en práctica."
+        "Todo queda en SQLite: cada arranque, cada predicción (operada o descartada) y cada operación con su latencia y payout real. Para visualizar y analizar los resultados, la primera versión (que corría en local) incluía un panel web de estadística hecho desde cero (servidor HTTP en Python de unas 5.200 líneas, JavaScript y gráficas SVG hechas a mano): por cada bot muestra el acierto frente al punto de equilibrio, la curva de P&L, la caída máxima y las rachas, filtra por periodo, exporta a CSV, arranca y detiene bots, y genera la gráfica de cada operación con lo que el bot vio al decidir. Los resultados se miden contra el punto de equilibrio y no contra el P&L a secas. Cada estrategia pasa por tres etapas: backtest sobre velas históricas (enero a noviembre de 2026), cuenta de práctica y, solo si el resultado se sostiene, cuenta real. Hoy solo ETH 5m (estocástico) opera en cuenta real, y replica lo que mostró su backtest. ETH 5m RSI y BTC 5m siguen en práctica.",
+        "Cómo ha evolucionado: (1) Local: al principio todo corría en mi equipo desde consolas de Git Bash, con un supervisor .sh por bot y el panel web en localhost. (2) Hoy: una app de escritorio para Windows que se instala con un clic y trae el motor, la interfaz y los bots, sin necesidad de Python ni consolas; al cerrar la ventana queda en la bandeja del sistema y los bots siguen operando. (3) Próximamente: una app móvil para seguir y controlar los bots desde el celular.",
+        "La versión actual (0.5.5) es una app de escritorio para Windows. El backend es un motor en FastAPI empaquetado con PyInstaller: expone una API REST versionada (/api/v1, documentada con OpenAPI) y un flujo de eventos en vivo por Server-Sent Events. Un orquestador compara cada 2 segundos el estado deseado de cada bot con el real y lo corrige, con reinicios de espera creciente (el mismo patrón de reconciliación que usa Kubernetes). Los bots comparten una sola sesión WebSocket por cuenta a través de un conector local y operan con dos brókers. La interfaz es React 19 con TypeScript, Vite y TanStack Query dentro de Electron; las contraseñas quedan en el Administrador de credenciales de Windows (DPAPI) y la API exige token Bearer o cookie firmada con HMAC. El motor tiene 111 pruebas automatizadas con pytest."
       ],
       "challenges": [
         {
@@ -727,6 +729,18 @@
         {
           "problem": "Un bug cortaba los ciclos de progresión un paso antes de tiempo.",
           "solution": "Reconstruí el ciclo real vela a vela (análisis forense), medí cuánto costaba el bug y lo corregí."
+        },
+        {
+          "problem": "Los bots dependían de ventanas de consola: si se cerraba una, se caían todos.",
+          "solution": "Reemplacé los supervisores de consola por un orquestador en Python que guarda en SQLite el estado deseado y el real de cada bot y los reconcilia cada 2 segundos, con reinicios de espera creciente y una sola instancia por bot."
+        },
+        {
+          "problem": "Abrir una conexión por bot provocaba cortes: el bróker limita las conexiones que llegan desde una misma IP.",
+          "solution": "Un conector local mantiene una sola sesión WebSocket por cuenta y la comparte con todos sus bots por HTTP en 127.0.0.1, con cola de órdenes y suscripciones compartidas. Un guardián de red cambia solo entre la conexión directa y Cloudflare WARP."
+        },
+        {
+          "problem": "Las operaciones que seguían abiertas cuando un bot se reiniciaba quedaban sin resultado, y un día la base se dañó al arrancar.",
+          "solution": "Conciliación contra el historial del bróker (las diferencias se guardan como correcciones, sin reescribir la base) y respaldos automáticos con la API de backup de SQLite: si la base aparece dañada, el motor vuelve solo a la última copia sana."
         }
       ],
       "achievements": [
@@ -735,8 +749,8 @@
         "Backtests sobre velas históricas de enero a noviembre de 2026 (operaciones simuladas, no ejecutadas): ETH 5m RSI 58,2 % en 4.395 y BTC 5m 56,7 % en 6.109. Ambos operan hoy en cuenta de práctica.",
         "25.240 predicciones y 749 operaciones registradas con trazabilidad completa (enero a noviembre de 2026).",
         "10 modelos y estrategias evaluados; los que no pasaron la prueba estadística se descartaron antes de escalarlos.",
-        "Panel web de estadística hecho desde cero (Python sin framework, unos 18 endpoints REST, JavaScript y gráficas SVG propias): acierto contra punto de equilibrio, curva de P&L, caída máxima, rachas, P&L por día y por activo, filtros por periodo y zona horaria, exportación a CSV, varias cuentas, actualización cada 5 segundos y en español e inglés. Se puede compartir por túnel SSH.",
-        "Empaquetado con Docker, instalador para Windows y sistema de licencias."
+        "Panel de estadística: acierto contra punto de equilibrio, curva de P&L, caída máxima, rachas, P&L por día y por activo, filtros por periodo y zona horaria, exportación a CSV y varias cuentas. Empezó como un servidor HTTP en Python sin framework y hoy es una interfaz React servida por el motor.",
+        "App de escritorio para Windows (Electron + React 19 + TypeScript) sobre un motor FastAPI: API REST versionada con OpenAPI, eventos en vivo por SSE, orquestador de procesos, conciliación con el bróker, respaldos automáticos, instalador NSIS y 111 pruebas automatizadas (pytest)."
       ],
       "media": [
         "Cuenta real: P&L acumulado del bot ETH 5m (estocástico), una marca por operación: 28 operaciones, 60,7 % de acierto, caída máxima de $3",
@@ -758,8 +772,8 @@
             "WebSocket"
           ],
           "bots": [
-            "3 bots",
-            "supervisor + watchdog"
+            "Bots",
+            "orquestador"
           ],
           "model": [
             "Modelo ML",
@@ -771,11 +785,11 @@
           ],
           "db": [
             "live.db",
-            "SQLite"
+            "SQLite WAL"
           ],
           "panel": [
-            "Panel web",
-            "control y auditoría"
+            "App de escritorio",
+            "Electron + React"
           ]
         },
         "steps": [
@@ -786,7 +800,7 @@
           },
           {
             "title": "Velas en tiempo real",
-            "text": "El broker entrega las velas cerradas. Si la llamada se cuelga, el watchdog la mata y el supervisor relanza el bot."
+            "text": "El bróker entrega las velas por WebSocket a través de un conector con una sola sesión por cuenta. Si un bot cae, el orquestador lo reinicia."
           },
           {
             "title": "Calcular indicadores",
@@ -808,11 +822,13 @@
           },
           {
             "title": "Auditar",
-            "text": "El panel agrupa los resultados por modelo y genera la gráfica de cada operación con lo que el bot vio."
+            "text": "El motor (FastAPI) concilia cada operación con el bróker y envía los cambios a la app en vivo por Server-Sent Events.",
+            "code": "GET /api/v1/stream"
           },
           {
             "title": "Controlar",
-            "text": "Desde el panel se arrancan y detienen bots y cuentas, sin tocar la consola."
+            "text": "Desde la app se encienden y apagan bots y cuentas; el orquestador compara cada 2 segundos el estado deseado con el real.",
+            "code": "POST /api/v1/procesos/{servicio}/{accion}"
           }
         ]
       },

@@ -693,19 +693,21 @@
     },
     "bot-trading": {
       "name": "ML algorithmic trading system",
-      "summary": "3 active bots running in parallel with machine learning models validated by walk-forward testing and statistical tests, 25,000 predictions logged to SQLite, and a custom web panel to control them and audit every trade.",
+      "summary": "3 active bots running in parallel with machine learning models validated by walk-forward testing and statistical tests, 25,000 predictions logged to SQLite, and my own desktop app (FastAPI + React + Electron), soon on mobile too, to control them and audit every trade.",
       "tags": [
         "Machine learning",
         "Statistical validation",
         "Web dashboard",
         "Personal project"
       ],
-      "role": "Author (ML, backend, analysis and web panel)",
+      "role": "Author (ML, backend, desktop app and analysis)",
       "period": "Jan 2026 – now",
       "description": [
-        "It started as a simple bot and grew into a full algorithmic trading lab on top of a broker's API (forex and crypto). Three bots run in parallel, each with its own supervisor and a watchdog that restarts the connection if the API hangs.",
+        "It started as a simple bot and grew into a full algorithmic trading lab on top of a broker's API (forex and crypto). Today several bots (crypto and forex) run in parallel inside my own desktop app: a Python engine starts them, watches them and restarts them on its own.",
         "At its core is a gradient boosting model (scikit-learn) trained on 16 technical indicators and validated with walk-forward testing: it's trained on the past and evaluated only on data it has never seen. An edge is accepted only if its win rate beats the breakeven point, 1 / (1 + payout), with a significant permutation test.",
-        "Everything goes into SQLite: every run, every prediction (traded or skipped) and every trade with its latency and actual payout. To visualize and analyze the results I built a statistics web panel from scratch (a Python HTTP server of about 5,200 lines, JavaScript and hand-built SVG charts): for each bot it shows the win rate against breakeven, the P&L curve, max drawdown and streaks, filters by period, exports to CSV, starts and stops bots, and draws a chart of each trade with what the bot saw when it decided. Results are measured against breakeven, not raw P&L. Every strategy goes through three stages: a backtest on historical candles (January to November 2026), a practice account and, only if the results hold up, a real-money account. Today only ETH 5m (stochastic) trades with real money, and it matches what its backtest showed. ETH 5m RSI and BTC 5m are still on practice."
+        "Everything goes into SQLite: every run, every prediction (traded or skipped) and every trade with its latency and actual payout. To visualize and analyze the results, the first version (which ran locally) included a statistics web panel built from scratch (a Python HTTP server of about 5,200 lines, JavaScript and hand-built SVG charts): for each bot it shows the win rate against breakeven, the P&L curve, max drawdown and streaks, filters by period, exports to CSV, starts and stops bots, and draws a chart of each trade with what the bot saw when it decided. Results are measured against breakeven, not raw P&L. Every strategy goes through three stages: a backtest on historical candles (January to November 2026), a practice account and, only if the results hold up, a real-money account. Today only ETH 5m (stochastic) trades with real money, and it matches what its backtest showed. ETH 5m RSI and BTC 5m are still on practice.",
+        "How it has evolved: (1) Local: at first everything ran on my machine from Git Bash consoles, with one .sh supervisor per bot and the web panel on localhost. (2) Today: a Windows desktop app that installs in one click and bundles the engine, the UI and the bots, with no Python or consoles needed; closing the window leaves it in the system tray and the bots keep trading. (3) Coming soon: a mobile app to monitor and control the bots from a phone.",
+        "The current version (0.5.5) is a Windows desktop app. The backend is a FastAPI engine packaged with PyInstaller: it exposes a versioned REST API (/api/v1, documented with OpenAPI) and a live event stream over Server-Sent Events. An orchestrator compares every bot's desired state with its actual state every 2 seconds and fixes the difference, restarting with exponential backoff (the same reconciliation pattern Kubernetes uses). Bots share a single WebSocket session per account through a local connector and trade on two brokers. The UI is React 19 with TypeScript, Vite and TanStack Query inside Electron; passwords live in the Windows Credential Manager (DPAPI) and the API requires a Bearer token or an HMAC-signed cookie. The engine has 111 automated tests with pytest."
       ],
       "challenges": [
         {
@@ -727,6 +729,18 @@
         {
           "problem": "A bug cut progression cycles one step short.",
           "solution": "I rebuilt the real cycle candle by candle (forensic analysis), measured what the bug cost and fixed it."
+        },
+        {
+          "problem": "The bots depended on console windows: closing one took them all down.",
+          "solution": "I replaced the console supervisors with a Python orchestrator that stores each bot's desired and actual state in SQLite and reconciles them every 2 seconds, with exponential-backoff restarts and a single instance per bot."
+        },
+        {
+          "problem": "Opening one connection per bot caused outages: the broker limits connections coming from the same IP.",
+          "solution": "A local connector keeps a single WebSocket session per account and shares it with all its bots over HTTP on 127.0.0.1, with an order queue and shared subscriptions. A network guardian switches on its own between the direct connection and Cloudflare WARP."
+        },
+        {
+          "problem": "Trades still open when a bot restarted were left without a result, and one day the database got corrupted at startup.",
+          "solution": "Reconciliation against the broker's history (differences are stored as corrections, the database is never rewritten) and automatic backups with SQLite's backup API: if the database is corrupted, the engine falls back to the last healthy copy on its own."
         }
       ],
       "achievements": [
@@ -735,8 +749,8 @@
         "Backtests on historical candles from January to November 2026 (simulated, not executed trades): ETH 5m RSI 58.2% over 4,395 and BTC 5m 56.7% over 6,109. Both trade on practice accounts today.",
         "25,240 predictions and 749 trades logged with full traceability (January to November 2026).",
         "10 models and strategies evaluated; those that failed the statistical test were dropped before scaling up.",
-        "A statistics web panel built from scratch (Python with no framework, about 18 REST endpoints, JavaScript and custom SVG charts): win rate against breakeven, P&L curve, max drawdown, streaks, P&L per day and per asset, period and time-zone filters, CSV export, multiple accounts, 5-second refresh, in Spanish and English. Shareable over an SSH tunnel.",
-        "Packaged with Docker, a Windows installer and a licensing system."
+        "Statistics panel: win rate against breakeven, P&L curve, max drawdown, streaks, P&L by day and by asset, period and time-zone filters, CSV export and multiple accounts. It started as a framework-free Python HTTP server and is now a React UI served by the engine.",
+        "Windows desktop app (Electron + React 19 + TypeScript) on top of a FastAPI engine: versioned REST API with OpenAPI, live events over SSE, process orchestrator, broker reconciliation, automatic backups, NSIS installer and 111 automated tests (pytest)."
       ],
       "media": [
         "Real account: cumulative P&L of the ETH 5m (stochastic) bot, one mark per trade: 28 trades, 60.7% win rate, $3 max drawdown",
@@ -758,8 +772,8 @@
             "WebSocket"
           ],
           "bots": [
-            "3 bots",
-            "supervisor + watchdog"
+            "Bots",
+            "orchestrator"
           ],
           "model": [
             "ML model",
@@ -771,11 +785,11 @@
           ],
           "db": [
             "live.db",
-            "SQLite"
+            "SQLite WAL"
           ],
           "panel": [
-            "Web panel",
-            "control & audit"
+            "Desktop app",
+            "Electron + React"
           ]
         },
         "steps": [
@@ -786,7 +800,7 @@
           },
           {
             "title": "Real-time candles",
-            "text": "The broker delivers closed candles. If the call hangs, the watchdog kills it and the supervisor restarts the bot."
+            "text": "The broker streams candles over WebSocket through a connector with a single session per account. If a bot crashes, the orchestrator restarts it."
           },
           {
             "title": "Compute indicators",
@@ -808,11 +822,13 @@
           },
           {
             "title": "Audit",
-            "text": "The panel groups results by model and draws a chart of each trade with what the bot saw."
+            "text": "The engine (FastAPI) reconciles every trade with the broker and pushes the changes to the app live over Server-Sent Events.",
+            "code": "GET /api/v1/stream"
           },
           {
             "title": "Control",
-            "text": "Bots and accounts are started and stopped from the panel, without touching the console."
+            "text": "Bots and accounts are switched on and off from the app; the orchestrator compares desired and actual state every 2 seconds.",
+            "code": "POST /api/v1/procesos/{servicio}/{accion}"
           }
         ]
       },
