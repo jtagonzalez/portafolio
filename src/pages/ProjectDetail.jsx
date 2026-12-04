@@ -24,6 +24,7 @@ export default function ProjectDetail() {
   const next = PROJECTS[(idx + 1) % PROJECTS.length]
 
   const sections = [
+    ...(text.need ? [['need', t('detail.need')]] : []),
     ['overview', t('detail.overview')],
     ...(text.statusTable ? [['status', t('detail.status')]] : []),
     ['architecture', t('detail.architecture')],
@@ -88,6 +89,24 @@ export default function ProjectDetail() {
             </nav>
           </Col>
           <Col lg={9}>
+            {text.need && (
+              <section id="need" className="mb-5" aria-labelledby="h-need">
+                <h2 id="h-need" className="h3 mb-3">{t('detail.need')}</h2>
+                <div className="need-grid">
+                  {[
+                    ['problem', t('detail.needProblem')],
+                    ['origin', t('detail.needOrigin')],
+                    ['solution', t('detail.needSolution')],
+                  ].map(([k, label]) => (
+                    <div key={k} className={`need-card need-${k}`}>
+                      <span className="label text-accent d-block mb-2">{label}</span>
+                      <p className="mb-0">{text.need[k]}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
             <section id="overview" className="mb-5" aria-labelledby="h-overview">
               <h2 id="h-overview" className="h3 mb-3">{t('detail.overview')}</h2>
               {text.description.map((p, i) => (

@@ -124,7 +124,11 @@
     "openReport": "Abrir reporte en una pestaña nueva",
     "liveReport": "Reporte real",
     "status": "Estado de cada bot",
-    "statusNote": "Backtest = operaciones simuladas sobre velas históricas, no ejecutadas. Práctica = cuenta demo del broker (dinero ficticio). Real = dinero real. Datos de live.db al 22 de noviembre de 2026."
+    "statusNote": "Backtest = operaciones simuladas sobre velas históricas, no ejecutadas. Práctica = cuenta demo del broker (dinero ficticio). Real = dinero real. Datos de live.db al 22 de noviembre de 2026.",
+    "need": "La necesidad y cómo surgió",
+    "needProblem": "La necesidad",
+    "needOrigin": "Cómo surgió",
+    "needSolution": "Qué resuelve el proyecto"
   },
   "diagram": {
     "intro": "Sigue el recorrido de una petición por el sistema. Usa los botones, las flechas del teclado o haz clic en un componente.",
@@ -435,6 +439,11 @@
             "code": "buscar_mis_ordenes(usuario_id = sesión)  →  nunca otro usuario"
           }
         ]
+      },
+      "need": {
+        "problem": "En Dofus Retro las kamas (la moneda del juego) se compran y se venden entre jugadores por fuera del juego, casi siempre en grupos de redes sociales y chats. Esas ventas no tienen ninguna garantía: el que paga primero se arriesga a no recibir las kamas, y el que entrega primero se arriesga a no recibir el dinero. Las estafas son frecuentes, los precios no son claros y no hay a quién reclamarle cuando algo sale mal.",
+        "origin": "Ya jugaba Dofus Retro y conocía esa dinámica desde adentro: cómo se negocia, dónde se pierde la confianza y en qué punto aparecen las estafas. De ahí salió la idea de llevar ese intercambio a una plataforma que hiciera de intermediario neutral, en lugar de depender de la buena fe de un desconocido.",
+        "solution": "KamasMarket pone el dinero en custodia hasta que se confirma la entrega: el comprador paga a la plataforma, el vendedor entrega y solo entonces se liberan los fondos. Así ninguna de las dos partes tiene que confiar en la otra. Además da precios publicados y comparables, pagos en pesos colombianos o en cripto, un historial de cada orden y un soporte con IA que responde con los datos reales de la persona y escala a un humano cuando hace falta."
       }
     },
     "cruces-interinstitucionales": {
@@ -449,7 +458,6 @@
       "role": "Desarrollador principal (50 de 55 commits)",
       "period": "2026",
       "description": [
-        "Un equipo de analistas tenía que entrar uno por uno a 8 portales del Estado (salud, SISBEN, tránsito, registro mercantil, seguridad social y notariado) para armar el cruce de información de cada caso. Cada consulta tomaba varios minutos.",
         "Construí una aplicación con FastAPI que lanza las 8 consultas en paralelo. Cada scraper corre en su propio hilo con un navegador Chromium headless independiente (Playwright), con reintentos configurables por fuente y parsers que normalizan resultados heterogéneos. Tres de los portales piden un captcha de imagen: lo identifica Gemini Vision (Vertex AI) y, si la lectura falla, el scraper reintenta con un captcha nuevo.",
         "El navegador recibe el avance de cada fuente en tiempo real por Server-Sent Events. Al final se guarda el resultado en PostgreSQL y se genera el informe en Word con el formato oficial. Se distribuye como contenedor Docker en GCP y como instalador de escritorio.",
         "Con el uso, la app creció a 8 módulos: consulta individual (8 tipos de documento, incluidos PEP, PPT y salvoconducto); consulta masiva desde CSV o Excel, que se puede reanudar sin repetir personas, empezar desde cero o solo descargar los PDF de evidencia faltantes; RUNT por placa y propietario; valor comercial de vehículos en FASECOLDA por VIN; generación del informe Word desde la base de datos, individual o masivo, sin volver a consultar los portales; una matriz Excel de evidencias (una fila por persona y Sí/No por fuente); un modo que lee las solicitudes de Google Sheets, consulta solo lo que falta y sube los PDF y el formato de cruce a Google Drive; y un tablero de uso de Gemini con cuota diaria y proyección de costos. También maneja varias cuentas de Supernotariado."
@@ -573,6 +581,11 @@
             "text": "Se llena la plantilla Word oficial y el analista la descarga."
           }
         ]
+      },
+      "need": {
+        "problem": "Para cada caso, un equipo de analistas tenía que armar un cruce de información sobre una persona consultando uno por uno 8 portales del Estado (salud, SISBEN, tránsito, registro mercantil, seguridad social y notariado). Era un trabajo manual y repetitivo: cada consulta tomaba varios minutos, varios portales piden captcha o se caen, y después había que copiar los resultados y las evidencias a un informe con formato oficial. Con lotes grandes de personas, el proceso se volvía un cuello de botella.",
+        "origin": "Ese equipo ya hacía el proceso a mano. Desde el equipo de desarrollo vimos que los pasos eran siempre los mismos y que se podían automatizar, así que lo propusimos y lo ejecutamos. Empezó resolviendo la consulta individual y, a medida que los analistas lo usaban, fue creciendo con lo que el día a día pedía: consultas masivas, reanudar lotes, generar informes sin volver a consultar y conectarlo con Google Sheets y Drive.",
+        "solution": "Hoy el analista ingresa un documento (o sube un archivo con cientos) y la aplicación consulta las 8 fuentes en paralelo, resuelve los captchas, muestra el avance en vivo y entrega el informe en Word con el formato oficial, junto con los PDF de evidencia. Lo que antes era una tarde de copiar y pegar se convierte en una consulta que corre sola, con menos errores de transcripción y trazabilidad de cada resultado."
       }
     },
     "agente-ia-territorial": {
@@ -689,6 +702,11 @@
             "text": "Cada llamada al modelo y a las herramientas deja una traza con latencia y tokens."
           }
         ]
+      },
+      "need": {
+        "problem": "Para tomar decisiones sobre el territorio (dónde intervenir, qué comunas o barrios priorizar, cómo va la actividad comercial) se necesitaban reportes argumentados y revisar indicadores con frecuencia. Cada reporte dependía de que un analista cruzara bases de datos, normalizara direcciones, hiciera el análisis estadístico y espacial y armara las gráficas, lo que tomaba días. Y un chat de IA común no servía: cuando se le piden cifras, las inventa.",
+        "origin": "Surgió de esa necesidad concreta: tener reportes argumentados para la toma de decisiones y poder revisar indicadores sin esperar a que alguien los construyera a mano cada vez. La pregunta fue cómo aprovechar un modelo de lenguaje para entender la pregunta y redactar el reporte, pero sin dejarlo inventar los números.",
+        "solution": "El agente recibe la pregunta en lenguaje natural, decide qué análisis hacer y los ejecuta con herramientas reales en Python (perfilado de datos, geocodificación, análisis espacial y temporal, modelos estadísticos). Con esos resultados redacta un reporte HTML con gráficas y conclusiones que se pueden verificar. Así quien decide obtiene un reporte argumentado en minutos, y cada cifra sale de un cálculo, no de la imaginación del modelo."
       }
     },
     "bot-trading": {
@@ -862,6 +880,11 @@
             "live": "Práctica: 1 operación. Muestra insuficiente."
           }
         ]
+      },
+      "need": {
+        "problem": "Operar opciones de forma manual exige estar frente a la pantalla todo el tiempo: las oportunidades aparecen a cualquier hora, incluso de madrugada, y cripto no cierra nunca. A eso se suma que una persona se cansa, se distrae y decide con emociones, y que sin registros no hay forma de saber si una estrategia funciona de verdad o si los buenos días fueron suerte.",
+        "origin": "Ya operaba en IQ Option, pero no podía estar sentado operando las 24 horas. La primera idea fue sencilla: que un bot ejecutara las mismas reglas por mí mientras yo no estaba. Con el tiempo apareció la otra necesidad, más importante: medir con datos qué estrategias tenían ventaja real antes de arriesgar dinero, y de ahí creció todo el laboratorio de validación, la base de datos y la app de escritorio para controlarlo.",
+        "solution": "Los bots operan solos las 24 horas, siempre con las mismas reglas y sin emociones, y cada señal, operación y resultado queda registrado. Ninguna estrategia pasa a cuenta real sin superar antes el backtest con datos que el modelo no vio y un periodo en cuenta de práctica, y todo se mide contra el punto de equilibrio. Desde la app se encienden, se apagan y se auditan los bots sin tocar código, y pronto también desde el celular."
       }
     },
     "bot-ruleta": {
@@ -969,6 +992,11 @@
             "text": "El panel muestra el estado y las estadísticas históricas."
           }
         ]
+      },
+      "need": {
+        "problem": "Las estrategias de patrones para la ruleta se recomiendan mucho, pero casi nunca se prueban con datos. Probarlas a mano implica pasar horas mirando la pantalla, anotar cada resultado sin equivocarse y aplicar las reglas con disciplina, algo que una persona no sostiene por mucho tiempo.",
+        "origin": "La idea fue dejar de discutir si la estrategia funcionaba y medirlo: automatizar la observación y la ejecución para acumular suficientes datos y tomar una decisión con números, no con intuición.",
+        "solution": "El sistema lee los resultados en vivo con OCR verificado dos veces, aplica la estrategia exactamente igual cada vez y registra todo. Tiene modos que solo observan o simulan, para probar sin arriesgar. Con 329 sesiones y 740 giros analizados, los datos mostraron que la martingala gana casi todos los ciclos pero que las pocas rachas largas se llevan toda la ganancia. Esa respuesta, aunque fue un no, es justo lo que el proyecto buscaba."
       }
     },
     "bot-mineria": {
@@ -1078,6 +1106,11 @@
             "text": "Un hilo aparte envía un heartbeat y los eventos (desconexión, reinicio) a Supabase. Si no hay internet, el bot sigue sin enterarse."
           }
         ]
+      },
+      "need": {
+        "problem": "En el juego, el ciclo de recolectar recursos, llevarlos al banco y venderlos en el mercado es repetitivo y consume horas todos los días. Hacerlo a mano es tedioso, y además es fácil vender por debajo del precio por un error de lectura o perder tiempo cuando el juego se desconecta.",
+        "origin": "Nació de querer automatizar esa rutina de punta a punta. El juego no ofrece API, así que la condición fue resolverlo como lo haría una persona: mirando la pantalla y usando el mouse y el teclado.",
+        "solution": "El bot hace el ciclo completo solo y durante horas: reconoce lo que hay en pantalla, lee los precios con OCR, respeta un precio mínimo de venta y se recupera de desconexiones o ventanas inesperadas con un watchdog. Cada PC reporta su estado a una base de datos central, así que se pueden supervisar varias máquinas a la vez sin estar frente a ninguna."
       }
     }
   }

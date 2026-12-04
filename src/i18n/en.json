@@ -124,7 +124,11 @@
     "openReport": "Open report in a new tab",
     "liveReport": "Real report",
     "status": "Status of each bot",
-    "statusNote": "Backtest = simulated trades on historical candles, not executed. Practice = the broker's demo account (play money). Real = real money. Data from live.db as of November 22, 2026."
+    "statusNote": "Backtest = simulated trades on historical candles, not executed. Practice = the broker's demo account (play money). Real = real money. Data from live.db as of November 22, 2026.",
+    "need": "The need and how it started",
+    "needProblem": "The need",
+    "needOrigin": "How it started",
+    "needSolution": "What the project solves"
   },
   "diagram": {
     "intro": "Follow a request as it travels through the system. Use the buttons or arrow keys, or click any component.",
@@ -435,6 +439,11 @@
             "code": "buscar_mis_ordenes(usuario_id = session)  →  never another user"
           }
         ]
+      },
+      "need": {
+        "problem": "In Dofus Retro, kamas (the in-game currency) are bought and sold between players outside the game, usually in social media groups and chats. Those deals come with no guarantee: whoever pays first risks never getting the kamas, and whoever delivers first risks never getting paid. Scams are common, prices are unclear and there is nobody to complain to when something goes wrong.",
+        "origin": "I already played Dofus Retro and knew that dynamic from the inside: how deals are negotiated, where trust breaks down and where scams happen. That is where the idea came from: move that exchange to a platform that acts as a neutral middleman instead of relying on a stranger's good faith.",
+        "solution": "KamasMarket holds the money in escrow until delivery is confirmed: the buyer pays the platform, the seller delivers, and only then are the funds released. Neither side has to trust the other. It also offers published, comparable prices, payments in Colombian pesos or crypto, a history for every order and AI support that answers with the user's real data and escalates to a human when needed."
       }
     },
     "cruces-interinstitucionales": {
@@ -449,7 +458,6 @@
       "role": "Lead developer (50 of 55 commits)",
       "period": "2026",
       "description": [
-        "A team of analysts had to log into 8 government portals one by one (health insurance, social programs, traffic, business registry, social security and notary records) to cross-check each case. Each lookup took several minutes.",
         "I built a FastAPI app that runs all 8 lookups in parallel. Each scraper runs in its own thread with its own headless Chromium browser (Playwright), with per-source retry settings and parsers that turn different formats into one. Three of the portals show an image captcha: Gemini Vision (Vertex AI) reads it and, if the reading fails, the scraper retries with a fresh captcha.",
         "The browser gets live progress for each source through Server-Sent Events. At the end, the result is saved to PostgreSQL and a Word report is generated in the official format. It ships as a Docker container on GCP and as a desktop installer.",
         "With use, the app grew to 8 modules: single lookups (8 ID document types, including PEP, PPT and refugee safe-conduct); batch lookups from CSV or Excel that can resume without repeating people, start from scratch, or only download missing evidence PDFs; RUNT lookups by plate and owner; vehicle market value from FASECOLDA by VIN; Word report generation from the database, single or in batch, without querying the portals again; an Excel evidence matrix (one row per person, yes/no per source); a mode that reads requests from Google Sheets, queries only what's missing and uploads the PDFs and cross-check form to Google Drive; and a Gemini usage dashboard with daily quota and cost projection. It also handles multiple Supernotariado accounts."
@@ -573,6 +581,11 @@
             "text": "The official Word template is filled in and the analyst downloads it."
           }
         ]
+      },
+      "need": {
+        "problem": "For every case, a team of analysts had to build a cross-check on a person by querying 8 government portals one by one (health, SISBEN, traffic, business registry, social security and notary records). It was manual, repetitive work: each query took several minutes, several portals require a captcha or go down, and then the results and evidence had to be copied into a report with an official format. With large batches of people, the process became a bottleneck.",
+        "origin": "That team was already doing the process by hand. On the development team we saw that the steps were always the same and could be automated, so we proposed it and built it. It started with single lookups and, as the analysts used it, it grew with what their daily work required: bulk lookups, resumable batches, reports without re-querying, and integration with Google Sheets and Drive.",
+        "solution": "Today an analyst enters an ID (or uploads a file with hundreds) and the app queries all 8 sources in parallel, solves the captchas, shows progress live and delivers the Word report in the official format along with the evidence PDFs. What used to be an afternoon of copy and paste becomes a lookup that runs on its own, with fewer transcription errors and traceability for every result."
       }
     },
     "agente-ia-territorial": {
@@ -689,6 +702,11 @@
             "text": "Every model and tool call leaves a trace with its latency and token count."
           }
         ]
+      },
+      "need": {
+        "problem": "Decisions about the territory (where to intervene, which districts or neighborhoods to prioritize, how commercial activity is doing) required well-argued reports and frequent indicator reviews. Each report depended on an analyst joining datasets, normalizing addresses, running the statistical and spatial analysis and building the charts, which took days. And a regular AI chat was not an option: when asked for figures, it makes them up.",
+        "origin": "It came from that concrete need: well-argued reports for decision-making and the ability to review indicators without waiting for someone to build them by hand each time. The question was how to use a language model to understand the question and write the report without letting it invent the numbers.",
+        "solution": "The agent takes the question in natural language, decides which analyses to run and executes them with real Python tools (data profiling, geocoding, spatial and temporal analysis, statistical models). With those results it writes an HTML report with charts and conclusions that can be checked. Decision-makers get a well-argued report in minutes, and every figure comes from a calculation, not from the model's imagination."
       }
     },
     "bot-trading": {
@@ -862,6 +880,11 @@
             "live": "Practice: 1 trade. Sample too small."
           }
         ]
+      },
+      "need": {
+        "problem": "Trading options by hand means being in front of the screen all the time: opportunities show up at any hour, even in the middle of the night, and crypto never closes. On top of that, a person gets tired, gets distracted and decides with emotions, and without records there is no way to know whether a strategy really works or whether the good days were just luck.",
+        "origin": "I was already trading on IQ Option, but I couldn't sit there trading 24/7. The first idea was simple: have a bot run the same rules for me while I was away. Over time the second, more important need appeared: measure with data which strategies had a real edge before risking money. That is how the whole validation lab, the database and the desktop app to control it grew.",
+        "solution": "The bots trade on their own 24/7, always with the same rules and without emotions, and every signal, trade and result is recorded. No strategy goes to a real account without first passing a backtest on data the model never saw and a period on a practice account, and everything is measured against the breakeven point. From the app, bots are started, stopped and audited without touching code, and soon from a phone too."
       }
     },
     "bot-ruleta": {
@@ -969,6 +992,11 @@
             "text": "The panel shows the current status and historical stats."
           }
         ]
+      },
+      "need": {
+        "problem": "Pattern strategies for roulette are widely recommended but rarely tested with data. Testing them by hand means hours watching the screen, logging every result without mistakes and applying the rules with discipline, something a person cannot keep up for long.",
+        "origin": "The idea was to stop arguing about whether the strategy worked and measure it instead: automate the observation and the execution to collect enough data and decide with numbers, not intuition.",
+        "solution": "The system reads results live with double-checked OCR, applies the strategy exactly the same way every time and logs everything. It has observe-only and simulation modes to test without risk. With 329 sessions and 740 spins analyzed, the data showed that martingale wins almost every cycle but the few long streaks wipe out all the profit. That answer, even though it was a no, is exactly what the project set out to find."
       }
     },
     "bot-mineria": {
@@ -1078,6 +1106,11 @@
             "text": "A separate thread sends a heartbeat and events (disconnects, restarts) to Supabase. If there's no internet, the bot carries on unaware."
           }
         ]
+      },
+      "need": {
+        "problem": "In the game, the cycle of gathering resources, taking them to the bank and selling them at the market is repetitive and eats up hours every day. Doing it by hand is tedious, and it is easy to sell below price because of a misread number or to lose time when the game disconnects.",
+        "origin": "It came from wanting to automate that routine end to end. The game has no API, so the requirement was to solve it the way a person would: by looking at the screen and using the mouse and keyboard.",
+        "solution": "The bot runs the full cycle on its own for hours: it recognizes what is on screen, reads prices with OCR, respects a minimum selling price and recovers from disconnections or unexpected windows with a watchdog. Each PC reports its status to a central database, so several machines can be supervised at once without sitting in front of any of them."
       }
     }
   }
