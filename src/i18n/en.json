@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteTitle": "José González · Python backend, automation & AI",
-    "description": "Portfolio of José Fernando González Lozano, Python backend developer in Medellín, Colombia. A production marketplace with on-chain escrow, parallel scraping and Claude AI agents.",
+    "description": "Portfolio of José Fernando González Lozano, Python backend developer in Medellín, Colombia. A marketplace with on-chain escrow, parallel scraping and Claude AI agents.",
     "projectsTitle": "Projects",
     "aboutTitle": "About me",
     "notFoundTitle": "Page not found"
@@ -24,7 +24,7 @@
     "titleA": "I build Python backends that ",
     "titleHl": "automate",
     "titleB": " real-world processes.",
-    "pitch": "Backend developer in Medellín, Colombia. I build APIs with FastAPI and PostgreSQL, browser automation with Playwright and AI agents with Claude. I'm also co-founder of a marketplace in production, with on-chain payments and escrow.",
+    "pitch": "Backend developer in Medellín, Colombia. I build APIs with FastAPI and PostgreSQL, browser automation with Playwright and AI agents with Claude. I'm also co-founder of a marketplace with on-chain payments and escrow, currently in testing.",
     "seeking": "Looking for a backend, automation or AI developer role (remote or in Medellín).",
     "available": "Open to new opportunities",
     "ctaProjects": "See projects",
@@ -32,8 +32,8 @@
     "ctaContact": "Get in touch",
     "stats": [
       {
-        "num": "1",
-        "lbl": "marketplace in production"
+        "num": "9.7k",
+        "lbl": "people checked in 6+ sources"
       },
       {
         "num": "8",
@@ -80,7 +80,7 @@
   },
   "projects": {
     "title": "Projects",
-    "subtitle": "Real systems: in production, in use at a company, or personal projects. Open a card to see the animated architecture, challenges and results.",
+    "subtitle": "Real systems: in use at a company, in testing, or personal projects. Open a card to see the animated architecture, challenges and results.",
     "featured": "Featured projects",
     "seeAll": "See all projects",
     "filterLabel": "Filter by technology",
@@ -93,6 +93,7 @@
     "viewDetail": "View details for {name}",
     "status": {
       "production": "In production",
+      "testing": "In testing",
       "work": "Corlide · company",
       "personal": "Personal project"
     },
@@ -149,7 +150,7 @@
     "bring": [
       "A production mindset: idempotency, retries, observability and Docker deployments.",
       "Field experience: I understand real processes and the people who use them.",
-      "Fast learning: I went from zero to a production marketplace with on-chain payments."
+      "Fast learning: I went from zero to building a marketplace with on-chain payments and escrow."
     ],
     "timelineTitle": "Timeline",
     "filterAll": "All",
@@ -205,7 +206,7 @@
         "now": true,
         "title": "Co-founder & developer",
         "org": "KamasMarket (co-founder)",
-        "text": "P2P marketplace in production with a Solidity escrow, USDT and fiat payments, and SEO in 3 languages."
+        "text": "P2P marketplace (in testing) with a Solidity escrow, USDT and fiat payments, and SEO in 3 languages."
       },
       {
         "period": "Nov 2026 – in progress · 8th semester",
@@ -287,7 +288,7 @@
   "projectsContent": {
     "kamasmarket": {
       "name": "KamasMarket",
-      "summary": "A P2P marketplace in production for buying and selling a video game's virtual currency, with a Solidity escrow, on-chain USDT and fiat payments, and an AI support chat (DeepSeek) that looks up the user's real data.",
+      "summary": "A P2P marketplace, currently in testing, for buying and selling a video game's virtual currency, with a Solidity escrow, on-chain USDT and fiat payments, and an AI support chat (DeepSeek) that looks up the user's real data.",
       "tags": [
         "Payments",
         "Web3",
@@ -333,7 +334,7 @@
         }
       ],
       "achievements": [
-        "Live in production with real users at kamasmarket.com.",
+        "Deployed at kamasmarket.com, currently in testing.",
         "Every order has its own smart contract (BEP-20) that can only release the payment to the seller or refund the buyer; besides the kamas market, there's an item marketplace and a merchant mode with exact stat validation.",
         "Zero duplicate charges thanks to idempotency and transactional locks.",
         "15+ versioned SQL migrations (wallets, counter-offers, sanctions, multi-bot, security).",
@@ -344,7 +345,7 @@
         "While building the agent, a contact-data leak in public endpoints and a bug that inflated the count of in-progress orders were found and fixed."
       ],
       "media": [
-        "Live home page (kamasmarket.com): kamas and money offers, item marketplace and contract-protected purchases",
+        "Home page (kamasmarket.com): kamas and money offers, item marketplace and contract-protected purchases",
         "Kamas and money offers with price per million, server and currency filters (usernames blurred)",
         "Item marketplace with a game-style interface: exact item stats and protected purchase (seller blurred)",
         "Help center: delivery, wallet payments, BEP-20 vs. TRC-20 network and recovering late payments"
@@ -455,7 +456,7 @@
         "Real time",
         "Corlide"
       ],
-      "role": "Lead developer (50 of 55 commits)",
+      "role": "Lead developer (62 of 63 commits)",
       "period": "2026",
       "description": [
         "I built a FastAPI app that runs all 8 lookups in parallel. Each scraper runs in its own thread with its own headless Chromium browser (Playwright), with per-source retry settings and parsers that turn different formats into one. Three of the portals show an image captcha: Gemini Vision (Vertex AI) reads it and, if the reading fails, the scraper retries with a fresh captcha.",
@@ -485,12 +486,13 @@
         }
       ],
       "achievements": [
-        "All 8 lookups run at the same time instead of one after another by hand.",
+        "All 8 lookups run at the same time: each person's check went from about 10 minutes by hand to 3 minutes at most (70% less).",
+        "More than 9,700 people checked in at least 6 of the 8 sources (1,320 with all 8 complete).",
         "8 modules in one app: single and batch lookups, RUNT by plate, FASECOLDA, Word report and Excel matrix from the database, Google Sheets and Drive integration, and an AI cost dashboard.",
         "Custom Gemini usage dashboard: 1,361 captcha readings in 30 days for US$0.24, with 98.4% successful lookups on RUAF and 99.4% on RUNT, and 1.1 to 1.7 calls per lookup.",
         "Live progress for each source, with clear statuses for the analyst.",
         "Word reports generated automatically in the official format.",
-        "Author of 50 of the repository's 55 commits."
+        "Author of 62 of the repository's 63 commits."
       ],
       "media": [
         "Single lookup: document type and number, and selection of the 8 sources (no personal data shown)",

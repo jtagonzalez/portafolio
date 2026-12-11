@@ -13,7 +13,7 @@ export const PROJECTS = [
     slug: 'kamasmarket',
     year: 2026,
     featured: true,
-    status: 'production',
+    status: 'testing',
     techs: ['python', 'fastapi', 'postgresql', 'supabase', 'deepseek', 'solidity', 'bsc', 'usdt', 'redis', 'cloudflare', 'wompi', 'nowpayments', 'docker', 'linux', 'javascript', 'bootstrap', 'telegram'],
     cover: '/media/kamasmarket/cover.webp',
     media: [

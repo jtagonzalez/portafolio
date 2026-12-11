@@ -14,7 +14,7 @@ Todo el contenido está en 3 lugares:
 1. En `src/content/projects.js`, copia un bloque existente y cambia:
    - `slug`: el identificador en la URL (`/es/projects/<slug>`), en minúsculas y con guiones.
    - `featured: true` si quieres que salga en la portada.
-   - `status`: `production`, `work` (empresa) o `personal`.
+   - `status`: `production`, `testing` (en fase de pruebas), `work` (empresa) o `personal`.
    - `techs`: ids de `techs.js` (ej. `['python', 'fastapi']`). **El orden importa**: los primeros 8 salen como logos
      en la tarjeta.
    - `links.live` y `links.repo` (`null` si es privado).

@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteTitle": "José González · Backend Python, automatización e IA",
-    "description": "Portafolio de José Fernando González Lozano: desarrollador backend Python en Medellín. Marketplace con escrow en producción, scraping en paralelo y agentes de IA con Claude.",
+    "description": "Portafolio de José Fernando González Lozano: desarrollador backend Python en Medellín. Marketplace con escrow on-chain, scraping en paralelo y agentes de IA con Claude.",
     "projectsTitle": "Proyectos",
     "aboutTitle": "Sobre mí",
     "notFoundTitle": "Página no encontrada"
@@ -24,7 +24,7 @@
     "titleA": "Construyo backends en Python que ",
     "titleHl": "automatizan",
     "titleB": " procesos reales.",
-    "pitch": "Desarrollador backend en Medellín. Hago APIs con FastAPI y PostgreSQL, automatización con Playwright y agentes de IA con Claude. Soy cofundador de un marketplace en producción con pagos y escrow on-chain.",
+    "pitch": "Desarrollador backend en Medellín. Hago APIs con FastAPI y PostgreSQL, automatización con Playwright y agentes de IA con Claude. Soy cofundador de un marketplace con pagos y escrow on-chain, hoy en fase de pruebas.",
     "seeking": "Busco un rol de desarrollador backend, automatización o IA (remoto o en Medellín).",
     "available": "Disponible para nuevas oportunidades",
     "ctaProjects": "Ver proyectos",
@@ -32,8 +32,8 @@
     "ctaContact": "Contactarme",
     "stats": [
       {
-        "num": "1",
-        "lbl": "marketplace en producción"
+        "num": "9,7k",
+        "lbl": "personas con cruce de 6 o más fuentes"
       },
       {
         "num": "8",
@@ -80,7 +80,7 @@
   },
   "projects": {
     "title": "Proyectos",
-    "subtitle": "Sistemas reales: en producción, en uso en la empresa o como proyecto personal. Toca una tarjeta para ver la arquitectura animada, los desafíos y los logros.",
+    "subtitle": "Sistemas reales: en uso en la empresa, en fase de pruebas o como proyecto personal. Toca una tarjeta para ver la arquitectura animada, los desafíos y los logros.",
     "featured": "Proyectos destacados",
     "seeAll": "Ver todos los proyectos",
     "filterLabel": "Filtrar por tecnología",
@@ -93,6 +93,7 @@
     "viewDetail": "Ver detalle de {name}",
     "status": {
       "production": "En producción",
+      "testing": "En fase de pruebas",
       "work": "Corlide · empresa",
       "personal": "Proyecto personal"
     },
@@ -149,7 +150,7 @@
     "bring": [
       "Mentalidad de producción: idempotencia, reintentos, observabilidad y despliegue con Docker.",
       "Experiencia de campo: entiendo procesos reales y a las personas que los usan.",
-      "Aprendizaje rápido: pasé de cero a un marketplace con pagos on-chain en producción."
+      "Aprendizaje rápido: pasé de cero a construir un marketplace con pagos on-chain y escrow."
     ],
     "timelineTitle": "Línea de tiempo",
     "filterAll": "Todo",
@@ -205,7 +206,7 @@
         "now": true,
         "title": "Cofundador y desarrollador",
         "org": "KamasMarket (cofundador)",
-        "text": "Marketplace P2P en producción con escrow en Solidity, pagos USDT y fiat, y SEO en 3 idiomas."
+        "text": "Marketplace P2P (en fase de pruebas) con escrow en Solidity, pagos USDT y fiat, y SEO en 3 idiomas."
       },
       {
         "period": "Nov 2026 – en curso · 8.º semestre",
@@ -287,7 +288,7 @@
   "projectsContent": {
     "kamasmarket": {
       "name": "KamasMarket",
-      "summary": "Marketplace P2P en producción para comprar y vender moneda virtual de un videojuego, con escrow en Solidity, pagos USDT on-chain y fiat, y un chat de soporte con IA (DeepSeek) que consulta datos reales del usuario.",
+      "summary": "Marketplace P2P, hoy en fase de pruebas, para comprar y vender moneda virtual de un videojuego, con escrow en Solidity, pagos USDT on-chain y fiat, y un chat de soporte con IA (DeepSeek) que consulta datos reales del usuario.",
       "tags": [
         "Pagos",
         "Web3",
@@ -333,7 +334,7 @@
         }
       ],
       "achievements": [
-        "Plataforma en producción con usuarios reales en kamasmarket.com.",
+        "Plataforma desplegada en kamasmarket.com, hoy en fase de pruebas.",
         "Cada orden tiene su propio contrato inteligente (BEP-20), que solo puede liberar el pago al vendedor o devolverlo al comprador; además del mercado de kamas, hay mercadillo de ítems y modo mercante con validación exacta de estadísticas.",
         "Cero cobros duplicados gracias a la idempotencia y a los bloqueos transaccionales.",
         "Más de 15 migraciones SQL versionadas: billeteras, contraofertas, sanciones, multibot y seguridad.",
@@ -344,7 +345,7 @@
         "Durante la construcción del agente se detectaron y corrigieron un leak de datos de contacto en endpoints públicos y un bug que inflaba el conteo de órdenes en curso."
       ],
       "media": [
-        "Inicio en producción (kamasmarket.com): ofertas de kamas y dinero, mercadillo de ítems y compra protegida por contrato",
+        "Inicio (kamasmarket.com): ofertas de kamas y dinero, mercadillo de ítems y compra protegida por contrato",
         "Ofertas de kamas y de dinero con precio por millón, filtros por servidor y moneda (nombres de usuario difuminados)",
         "Mercadillo de ítems con interfaz al estilo del juego: estadísticas exactas del ítem y compra protegida (vendedor difuminado)",
         "Centro de ayuda: entrega, pagos desde wallet, red BEP-20 vs. TRC-20 y recuperación de pagos tardíos"
@@ -455,7 +456,7 @@
         "Tiempo real",
         "Corlide"
       ],
-      "role": "Desarrollador principal (50 de 55 commits)",
+      "role": "Desarrollador principal (62 de 63 commits)",
       "period": "2026",
       "description": [
         "Construí una aplicación con FastAPI que lanza las 8 consultas en paralelo. Cada scraper corre en su propio hilo con un navegador Chromium headless independiente (Playwright), con reintentos configurables por fuente y parsers que normalizan resultados heterogéneos. Tres de los portales piden un captcha de imagen: lo identifica Gemini Vision (Vertex AI) y, si la lectura falla, el scraper reintenta con un captcha nuevo.",
@@ -485,12 +486,13 @@
         }
       ],
       "achievements": [
-        "Las 8 consultas corren al mismo tiempo, en vez de una tras otra a mano.",
+        "Las 8 consultas corren al mismo tiempo: el cruce por persona bajó de unos 10 minutos a mano a máximo 3 minutos (70 % menos).",
+        "Más de 9.700 personas cruzadas en al menos 6 de las 8 fuentes (1.320 con las 8 completas).",
         "8 módulos en una sola app: consulta individual y masiva, RUNT por placa, FASECOLDA, informe Word y matriz Excel desde la base de datos, integración con Google Sheets y Drive, y tablero de costos de IA.",
         "Tablero propio de uso de Gemini: 1.361 lecturas de captcha en 30 días por US$ 0,24, con 98,4 % de consultas exitosas en RUAF y 99,4 % en RUNT, y entre 1,1 y 1,7 llamadas por consulta.",
         "Progreso en tiempo real por fuente, con estados claros para el analista.",
         "Informe Word generado automáticamente con el formato institucional.",
-        "Autor de 50 de los 55 commits del repositorio."
+        "Autor de 62 de los 63 commits del repositorio."
       ],
       "media": [
         "Consulta individual: tipo y número de documento, y selección de las 8 fuentes (sin datos de personas)",
